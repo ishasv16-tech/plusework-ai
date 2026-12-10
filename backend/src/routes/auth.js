@@ -11,8 +11,8 @@ const bcryptRounds = 12;
 const authCookieName = "pw_token";
 const authCookieOptions = {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.AUTH_COOKIE_SAMESITE || "lax",
+    secure: process.env.NODE_ENV === "production" || process.env.AUTH_COOKIE_SAMESITE === "none",
     path: "/",
 };
 const authCookieMaxAge = 24 * 60 * 60 * 1000;

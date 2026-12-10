@@ -1,16 +1,7 @@
-services:
-  mongo:
-    image: mongo:8
-    restart: unless-stopped
-    volumes:
-      - mongo-data:/data/db
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
+services:
   backend:
+    image: pulseworks-backend:latest
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -19,13 +10,9 @@ services:
       - ./backend/.env
     environment:
       PORT: "3000"
-      MONGODB_URI: mongodb://mongo:27017/Pulse-AI
       FRONTEND_ORIGIN: http://localhost:5174
     ports:
       - "3001:3000"
-    depends_on:
-      mongo:
-        condition: service_healthy
     volumes:
       - task-uploads:/app/uploads
     healthcheck:
@@ -36,6 +23,7 @@ services:
       start_period: 20s
 
   frontend:
+    image: pulseworks-frontend:latest
     build:
       context: ./frontend
       dockerfile: Dockerfile
@@ -47,5 +35,4 @@ services:
         condition: service_healthy
 
 volumes:
-  mongo-data:
   task-uploads:

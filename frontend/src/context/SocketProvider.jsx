@@ -25,7 +25,7 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const connection = io({
+    const connection = io(import.meta.env.VITE_BACKEND_URL || "http://localhost:3000", {
       withCredentials: true,
       transports: ["websocket", "polling"],
     });

@@ -1,4 +1,4 @@
-import axios from "axios"
+import api from "../api"
 import { useEffect, useState } from "react"
 
 const Admin = ({ onNavigate }) => {
@@ -7,8 +7,8 @@ const Admin = ({ onNavigate }) => {
 
     useEffect(() => {
         Promise.all([
-            axios.get("/api/posts"),
-            axios.get("/api/tasks"),
+            api.get("posts"),
+            api.get("tasks"),
         ])
             .then(([postsResponse, tasksResponse]) => {
                 setStats({ posts: postsResponse.data.length, tasks: tasksResponse.data.length })
