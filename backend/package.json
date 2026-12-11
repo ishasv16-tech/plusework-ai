@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
-    "dev": "node --watch src/server.js"
-  },
+ "scripts": {
+  "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+  "dev": "node --watch src/server.js",
+  "start": "node src/server.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

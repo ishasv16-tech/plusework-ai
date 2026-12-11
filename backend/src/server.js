@@ -27,7 +27,7 @@ mongoose.connect(mongoUri)
         });
         setupSockets(ioServer);
 
-        httpServer.listen(port, () => {
+        httpServer.listen(port, "0.0.0.0", () => {
             logger.info(`API running at http://localhost:${port}`);
         });
     })
